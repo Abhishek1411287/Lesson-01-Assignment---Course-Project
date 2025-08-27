@@ -1,0 +1,224 @@
+ <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfolio Card Animation</title>
+    <style>
+        /* Hey! This CSS is compiled from SCSS - check the bottom for the source */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        /* Main card using BEM naming */
+        .card {
+            width: 320px;
+            height: 420px;
+            perspective: 1000px; /* gives that 3D feel */
+        }
+        
+        /* Inner container that actually flips */
+        .card__inner {
+            width: 100%;
+            height: 100%;
+            position: relative;
+            transform-style: preserve-3d;
+            transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        /* Flip it when hovering! */
+        .card:hover .card__inner {
+            transform: rotateY(180deg);
+        }
+        
+        /* Both sides of the card */
+        .card__side {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            backface-visibility: hidden; /* hides the back when flipped */
+            border-radius: 15px;
+            padding: 30px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+        }
+        
+        /* Front of card */
+        .card__side--front {
+            background: linear-gradient(135deg, #FF6B6B, #4ECDC4);
+            color: white;
+        }
+        
+        /* Back of card (pre-rotated) */
+        .card__side--back {
+            background: linear-gradient(135deg, #4ECDC4, #44A08D);
+            color: white;
+            transform: rotateY(180deg);
+        }
+        
+        /* Icon with a fun bounce */
+        .card__icon {
+            font-size: 60px;
+            margin-bottom: 20px;
+            transition: transform 0.3s ease;
+        }
+        
+        /* Make icon dance on hover */
+        .card:hover .card__icon {
+            transform: scale(1.2) rotate(10deg);
+        }
+        
+        /* Title styling */
+        .card__title {
+            font-size: 24px;
+            margin-bottom: 15px;
+            font-weight: bold;
+        }
+        
+        /* Description text */
+        .card__text {
+            text-align: center;
+            line-height: 1.6;
+            opacity: 0.95;
+        }
+        
+        /* Cool button that lifts up */
+        .card__btn {
+            margin-top: 20px;
+            padding: 12px 30px;
+            border: 2px solid white;
+            background: transparent;
+            color: white;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 16px;
+        }
+        
+        /* Button hover - lifts and fills */
+        .card__btn:hover {
+            transform: translateY(-3px);
+            background: white;
+            color: #44A08D;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+        }
+    </style>
+</head>
+<body>
+    <!-- Card component using BEM -->
+    <div class="card">
+        <div class="card__inner">
+            <!-- Front side -->
+            <div class="card__side card__side--front">
+                <div class="card__icon">🚀</div>
+                <h2 class="card__title">Web Developer</h2>
+                <p class="card__text">
+                    Creating awesome websites with modern tech and a touch of creativity
+                </p>
+            </div>
+            <!-- Back side -->
+            <div class="card__side card__side--back">
+                <div class="card__icon">💼</div>
+                <h2 class="card__title">Let's Work!</h2>
+                <p class="card__text">
+                    React, Node.js, SCSS<br>
+                    Always learning something new
+                </p>
+                <button class="card__btn">Contact Me</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 
+    SCSS SOURCE (compile this with Gulp!):
+    
+    // Variables for easy customization
+    $primary: #FF6B6B;
+    $secondary: #4ECDC4;
+    $dark: #44A08D;
+    $transition-speed: 0.6s;
+    $card-radius: 15px;
+    
+    // Mixin for smooth transitions
+    @mixin smooth-transition($prop: all, $time: $transition-speed) {
+        transition: $prop $time cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    
+    // Mixin for gradients
+    @mixin gradient($color1, $color2) {
+        background: linear-gradient(135deg, $color1, $color2);
+    }
+    
+    .card {
+        width: 320px;
+        height: 420px;
+        perspective: 1000px;
+        
+        &__inner {
+            width: 100%;
+            height: 100%;
+            position: relative;
+            transform-style: preserve-3d;
+            @include smooth-transition(transform);
+        }
+        
+        &:hover &__inner {
+            transform: rotateY(180deg);
+        }
+        
+        &__side {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            backface-visibility: hidden;
+            border-radius: $card-radius;
+            padding: 30px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+            
+            &--front {
+                @include gradient($primary, $secondary);
+                color: white;
+            }
+            
+            &--back {
+                @include gradient($secondary, $dark);
+                color: white;
+                transform: rotateY(180deg);
+            }
+        }
+        
+        &__icon {
+            font-size: 60px;
+            margin-bottom: 20px;
+            transition: transform 0.3s ease;
+        }
+        
+        &:hover &__icon {
+            transform: scale(1.2) rotate(10deg);
+        }
+    }
+    
+    /* Inspired by: David Walsh's CSS flip cards
+       Source: https://davidwalsh.name/css-flip
+       Enhanced with: gradients, button animations, and icon effects */
+    -->
+</body>
+</html>
